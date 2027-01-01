@@ -26,4 +26,4 @@ jobs:
           else
             echo "Error: index.html does not exist."
             exit 1
-         fi
+          fi
