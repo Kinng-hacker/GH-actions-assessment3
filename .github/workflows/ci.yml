@@ -1,0 +1,29 @@
+on:
+  push:
+    branches:
+      - master
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  hello-world:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+      - name: Print Hello World
+        run: echo "Hello World! Welcome to GitHub Actions"
+      - name: Display current date
+        run: date
+      - name: List repo files
+        run: ls
+      - name: verify if index.html exists
+        run: |
+          if [ -f "index.html" ]; then
+            echo "Success: index.html found!"
+          else
+            echo "Error: index.html does not exist."
+            exit 1
+         fi
